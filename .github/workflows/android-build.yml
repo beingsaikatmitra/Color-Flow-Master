@@ -1,0 +1,42 @@
+
+name: Build Color Flow Master
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract game project
+        run: unzip -o ColorFlowMaster-Android-CloudBuild.zip -d .
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK and AAB
+        run: gradle --no-daemon assembleDebug bundleRelease
+
+      - name: Upload builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: Color-Flow-Master
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/bundle/release/*.aab
