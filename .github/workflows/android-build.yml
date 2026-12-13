@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract game project
-        run: unzip -o ColorFlowMaster-Android-CloudBuild.zip -d .
+        run: UNZIP -O COLORFLOWMASTER-ANDROID-CLOUDBUILD-V2.ZIP -D.
 
       - name: Setup Java
         uses: actions/setup-java@v4
